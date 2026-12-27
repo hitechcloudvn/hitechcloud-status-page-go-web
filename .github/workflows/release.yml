@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Test before release
+        run: |
+          for m in . gin echo fiber; do (cd "$m" && go test -race -count=1 ./...); done
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$GITHUB_REF_NAME"
+          gh release create "$v" --title "$v" --generate-notes --verify-tag \
+            --notes "Modules: \`github.com/hitechcloudvn/hitechcloud-status-page-go-web@$v\`, \`.../gin@$v\`, \`.../echo@$v\`, \`.../fiber@$v\` (tags gin/$v, echo/$v, fiber/$v)."

@@ -1,0 +1,8 @@
+*.test
+*.out
+coverage.*
+/bin/
+.idea/
+.vscode/
+go.work
+go.work.sum
