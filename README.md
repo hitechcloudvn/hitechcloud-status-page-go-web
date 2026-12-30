@@ -1,8 +1,23 @@
-# HiTechCloud Status Page for Go web frameworks
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Status Page for Go web: Verified HiTechCloud Status Page webhooks for net/http, Gin, Echo and Fiber"></p>
 
-[Tiếng Việt](README.vi.md)
+# HiTechCloud Status Page for Go web
 
-Go integration for [HiTechCloud Status Page](https://developers.hitechcloud.vn/sdk) webhooks and the [HiTechCloud Status Page Go SDK](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk): net/http middleware in the root module, Gin, Echo v5 and Fiber v3 adapters in sub-modules, built on [`hitechcloud-go-core`](https://github.com/hitechcloudvn/hitechcloud-go-core).
+**English** · [Tiếng Việt](README.vi.md)
+
+Go middleware that receives webhooks from HiTechCloud Status Page. It checks the signature, parses the event and only then calls your handler, so you can post the incident to your chat with confidence in the sender. It also shares one SDK client between handlers. For Go services built with net/http, Gin, Echo v5 or Fiber v3; the root module needs Go 1.21 or newer.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-status-page-go-web-en.pptx), [PDF](docs/presentation/hitechcloud-status-page-go-web-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Incident webhooks in Go: Signature check; Parsed events; Four frameworks; Shared client; Clear failures; Settings from the environment"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Event happens → The middleware checks it → Handler runs → Bad requests stop"></p>
+
+## Modules
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-status-page-go-web/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-status-page-go-web/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 | Module | Import path |
 | --- | --- |
@@ -10,6 +25,8 @@ Go integration for [HiTechCloud Status Page](https://developers.hitechcloud.vn/s
 | Gin | `github.com/hitechcloudvn/hitechcloud-status-page-go-web/gin` (package `statuspagegin`) |
 | Echo v5 | `github.com/hitechcloudvn/hitechcloud-status-page-go-web/echo` (package `statuspageecho`) |
 | Fiber v3 | `github.com/hitechcloudvn/hitechcloud-status-page-go-web/fiber` (package `statuspagefiber`) |
+
+Built on [`hitechcloud-go-core`](https://github.com/hitechcloudvn/hitechcloud-go-core) and the Go client of the [HiTechCloud Status Page SDK](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk). Each adapter is a separate module, so a net/http service does not download the other frameworks.
 
 ## Installation
 
@@ -26,6 +43,8 @@ go get github.com/hitechcloudvn/hitechcloud-status-page-go-web/gin@v0.1.0     # 
 | `HITECHCLOUD_STATUS_PAGE_URL` | API base URL (default `https://status-page.hitechcloud.vn`) |
 | `HITECHCLOUD_STATUS_PAGE_KEY`, `HITECHCLOUD_STATUS_PAGE_SECRET` | API credentials for the shared client |
 | `HITECHCLOUD_STATUS_PAGE_TIMEOUT`, `HITECHCLOUD_STATUS_PAGE_MAX_RETRIES` | Client timeout (seconds) and retries |
+
+Reading a status page needs no key: leave `_KEY` and `_SECRET` empty.
 
 ## net/http
 
@@ -85,3 +104,7 @@ Releases tag every module: `v0.1.0`, `gin/v0.1.0`, `echo/v0.1.0`, `fiber/v0.1.0`
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
